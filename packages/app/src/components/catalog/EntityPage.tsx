@@ -58,6 +58,15 @@ import {
   isKubernetesAvailable,
 } from '@backstage/plugin-kubernetes';
 
+import {
+  ProvisioningBanner,
+  ProvisioningStatusCard,
+  TerraformOutputsCard,
+  isTerraformPending,
+  isTerraformFailed,
+  isTerraformResource,
+} from '@internal/backstage-plugin-terraform-status';
+
 const techdocsContent = (
   <EntityTechdocsContent>
     <TechDocsAddons>
@@ -396,6 +405,58 @@ const domainPage = (
   </EntityLayout>
 );
 
+const resourcePage = (
+  <EntityLayout>
+    <EntityLayout.Route path="/" title="Overview">
+      <Grid container spacing={3}>
+        {entityWarningContent}
+
+        {/* Provisioning banner — visible only when pending or failed */}
+        <EntitySwitch>
+          <EntitySwitch.Case
+            if={e => isTerraformPending(e) || isTerraformFailed(e)}
+          >
+            <Grid item xs={12}>
+              <ProvisioningBanner />
+            </Grid>
+          </EntitySwitch.Case>
+        </EntitySwitch>
+
+        <Grid item md={6}>
+          <EntityAboutCard variant="gridItem" />
+        </Grid>
+
+        {/* Provisioning status stepper — visible only when pending or failed */}
+        <EntitySwitch>
+          <EntitySwitch.Case
+            if={e => isTerraformPending(e) || isTerraformFailed(e)}
+          >
+            <Grid item md={6} xs={12}>
+              <ProvisioningStatusCard />
+            </Grid>
+          </EntitySwitch.Case>
+        </EntitySwitch>
+
+        {/* Terraform outputs table — always rendered, self-hides if no annotations */}
+        <EntitySwitch>
+          <EntitySwitch.Case if={isTerraformResource}>
+            <Grid item md={6} xs={12}>
+              <TerraformOutputsCard />
+            </Grid>
+          </EntitySwitch.Case>
+        </EntitySwitch>
+
+        <Grid item md={6} xs={12}>
+          <EntityCatalogGraphCard variant="gridItem" height={400} />
+        </Grid>
+        <Grid item md={6} xs={12}>
+          <EntityLinksCard />
+        </Grid>
+      </Grid>
+    </EntityLayout.Route>
+  </EntityLayout>
+);
+
 export const entityPage = (
   <EntitySwitch>
     <EntitySwitch.Case if={isKind('component')} children={componentPage} />
@@ -404,6 +465,7 @@ export const entityPage = (
     <EntitySwitch.Case if={isKind('user')} children={userPage} />
     <EntitySwitch.Case if={isKind('system')} children={systemPage} />
     <EntitySwitch.Case if={isKind('domain')} children={domainPage} />
+    <EntitySwitch.Case if={isKind('resource')} children={resourcePage} />
 
     <EntitySwitch.Case>{defaultEntityPage}</EntitySwitch.Case>
   </EntitySwitch>

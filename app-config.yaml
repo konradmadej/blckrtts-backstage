@@ -94,6 +94,12 @@ catalog:
       rules:
         - allow: [User, Group]
 
+    # Azure App Service scaffolder template
+    - type: file
+      target: ../../templates/azure-app-service/template.yaml
+      rules:
+        - allow: [Template]
+
     ## Uncomment these lines to add more example data
     # - type: url
     #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/all.yaml

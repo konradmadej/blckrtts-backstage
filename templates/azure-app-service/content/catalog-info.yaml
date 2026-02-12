@@ -1,0 +1,22 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: ${{ values.projectName }}-${{ values.environment }}
+  description: Azure App Service for ${{ values.projectName }} (${{ values.environment }})
+  annotations:
+    github.com/project-slug: konradmadej/terraform-projects
+    terraform.io/workspace-path: environments/${{ values.environment }}/${{ values.projectName }}
+    azure.com/location: ${{ values.location }}
+  tags:
+    - azure
+    - app-service
+    - terraform
+    - ${{ values.environment }}
+  links:
+    - url: https://portal.azure.com
+      title: Azure Portal
+      icon: cloud
+spec:
+  type: azure-app-service
+  lifecycle: pending
+  owner: ${{ values.owner }}
