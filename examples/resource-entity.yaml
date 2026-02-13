@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: demo-app-dev
+  description: Demo Azure App Service for testing terraform-status plugin
+  annotations:
+    github.com/project-slug: konradmadej/blckrtts-terraform-projects
+    terraform.io/workspace-path: environments/dev/demo-app
+    azure.com/location: westeurope
+spec:
+  type: azure-app-service
+  lifecycle: pending
+  owner: guests

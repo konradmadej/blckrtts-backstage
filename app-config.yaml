@@ -94,6 +94,12 @@ catalog:
       rules:
         - allow: [User, Group]
 
+    # Mock Resource entity for terraform-status plugin smoke testing
+    - type: file
+      target: ../../examples/resource-entity.yaml
+      rules:
+        - allow: [Resource]
+
     # Azure App Service scaffolder template
     - type: file
       target: ../../templates/azure-app-service/template.yaml

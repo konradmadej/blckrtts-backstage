@@ -1,5 +1,5 @@
 module "app_service" {
-  source = "git::https://github.com/konradmadej/terraform-modules.git//modules/app-service?ref=${{ values.moduleVersion }}"
+  source = "git::https://github.com/konradmadej/blckrtts-terraform-modules.git//modules/app-service?ref=${{ values.moduleVersion }}"
 
   project_name    = "${{ values.projectName }}"
   environment     = "${{ values.environment }}"

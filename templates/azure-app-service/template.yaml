@@ -130,7 +130,7 @@ spec:
       name: Create Pull Request
       action: publish:github:pull-request
       input:
-        repoUrl: github.com?owner=konradmadej&repo=terraform-projects
+        repoUrl: github.com?owner=konradmadej&repo=blckrtts-terraform-projects
         branchName: infra/${{ parameters.environment }}/${{ parameters.projectName }}
         title: "[Infra] Create ${{ parameters.projectName }} in ${{ parameters.environment }}"
         description: |
@@ -148,13 +148,13 @@ spec:
           Requested by: ${{ user.entity.metadata.name }}
 
           _Created by Backstage Software Template_
-        autoMerge: true
 
     - id: register
       name: Register in Catalog
       action: catalog:register
       input:
-        catalogInfoUrl: https://github.com/konradmadej/terraform-projects/blob/main/environments/${{ parameters.environment }}/${{ parameters.projectName }}/catalog-info.yaml
+        catalogInfoUrl: https://github.com/konradmadej/blckrtts-terraform-projects/blob/main/environments/${{ parameters.environment }}/${{ parameters.projectName }}/catalog-info.yaml
+        optional: true
 
   output:
     links:

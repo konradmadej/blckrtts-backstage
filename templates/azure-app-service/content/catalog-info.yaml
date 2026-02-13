@@ -4,7 +4,7 @@ metadata:
   name: ${{ values.projectName }}-${{ values.environment }}
   description: Azure App Service for ${{ values.projectName }} (${{ values.environment }})
   annotations:
-    github.com/project-slug: konradmadej/terraform-projects
+    github.com/project-slug: konradmadej/blckrtts-terraform-projects
     terraform.io/workspace-path: environments/${{ values.environment }}/${{ values.projectName }}
     azure.com/location: ${{ values.location }}
   tags:
